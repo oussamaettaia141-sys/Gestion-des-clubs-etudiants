@@ -1,2 +1,2 @@
-# Gestion-des-clubs-tudiants
+# Gestion-des-clubs-etudiants
 Gestion des clubs étudiants
