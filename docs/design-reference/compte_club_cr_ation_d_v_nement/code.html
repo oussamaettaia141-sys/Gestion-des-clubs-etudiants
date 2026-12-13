@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Créer un événement — Club Robotique ENSAJ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#211F38',
+        'brand-navy-hover': '#302D47',
+        'on-brand-navy': '#FFFFFF',
+        'on-brand-navy-muted': '#C7C3E4',
+        'brand-lime': '#C5D82D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'rejected': '#474650',
+        'on-rejected': '#FFFFFF',
+        'rejected-container': '#EAE6F4',
+        'on-rejected-container': '#302F39',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#5E5B78',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E1DCFE',
+        'light-on-secondary-container': '#625F7C',
+        'light-tertiary': '#454D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5C6600',
+        'light-on-tertiary-container': '#D3E73C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F7FC',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C7C3E4',
+        'dark-on-secondary': '#302D47',
+        'dark-secondary-container': '#494661',
+        'dark-on-secondary-container': '#B9B5D5',
+        'dark-tertiary': '#BED125',
+        'dark-on-tertiary': '#2E3400',
+        'dark-tertiary-container': '#5C6600',
+        'dark-on-tertiary-container': '#D3E73C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle;}</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-light-inverse-surface/50 z-30 hidden lg:hidden" onclick="toggleSidebar(false)"></div>
+
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 w-64 shrink-0 bg-brand-navy text-on-brand-navy flex flex-col justify-between min-h-[1024px] -translate-x-full lg:translate-x-0 lg:static transition-transform duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded-md bg-light-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px] text-light-on-primary" aria-hidden="true">smart_toy</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-brand-navy leading-tight">ENSAJ Clubs</span>
+              <span class="font-label text-label-sm text-brand-lime uppercase tracking-wider">Compte Club</span>
+            </div>
+          </div>
+          <button type="button" class="lg:hidden p-gutter-xs rounded-md text-on-brand-navy-muted hover:text-on-brand-navy" aria-label="Fermer le menu" onclick="toggleSidebar(false)">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Navigation Compte Club" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-brand-navy-muted hover:bg-brand-navy-hover hover:text-on-brand-navy font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span><span>Tableau de bord</span></span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-brand-navy-muted hover:bg-brand-navy-hover hover:text-on-brand-navy font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span><span>Profil du club</span></span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-brand-navy-muted hover:bg-brand-navy-hover hover:text-on-brand-navy font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">group_add</span><span>Adhésions</span></span>
+            <span class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-brand-lime text-brand-navy font-label text-label-sm tabular-nums">6</span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-md bg-light-primary-container text-light-on-primary font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span><span>Événements</span></span>
+          </a>
+          <a href="#" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-2.5 rounded-md text-on-brand-navy-muted hover:bg-brand-navy-hover hover:text-on-brand-navy font-label text-label-lg">
+            <span class="flex items-center gap-gutter-sm"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">how_to_reg</span><span>Participants</span></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-gutter-lg border-t border-brand-navy-hover flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary flex items-center justify-center font-label text-label-md shrink-0">CR</div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-brand-navy truncate">Club Robotique</span>
+            <span class="font-body text-label-sm text-on-brand-navy-muted truncate">ENSA El Jadida</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Contextual Header -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-xl flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <button type="button" class="lg:hidden p-gutter-xs rounded-md border border-light-outline-variant text-light-on-surface" aria-label="Ouvrir le menu" onclick="toggleSidebar(true)">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+          <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary hover:underline">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+            <span>Événements</span>
+          </a>
+        </div>
+        <span class="inline-flex px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap">Validation AEI requise</span>
+      </header>
+
+      <main class="flex-1 p-gutter-md lg:p-gutter-xl max-w-[1040px] w-full mx-auto flex flex-col gap-gutter-lg">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Créer un événement</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">Remplissez les détails qui seront soumis à l&#39;AEI puis affichés aux étudiants.</p>
+        </div>
+
+        <form onsubmit="submitEvent(event)" class="flex flex-col gap-gutter-lg">
+          <!-- Section 1: Affiche & Informations générales -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-lg">
+            <h2 class="font-title text-title-lg text-light-on-surface">Affiche &amp; présentation</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div class="sm:col-span-4">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCCshytCD26l-jaFrBUTY6lz3tH2jBJ5PvWZrzUuy-hjPmUpJ7Ll5ZDagVYZV4urUOaap0XNp78mt8sLsvqEH-x-SjTrhU61I56NxVESL30fsw6Tyqz6Stu9m3W9obWGoMcMivqSfrhLNi6stv7UCWmAGYmvHClcO_ka2M-19ZkmZeAWBdjO6e65n30AZl73yLzhVMog15ExbYOtJLghH_cN4y0UQOB_AtIh50aDGh34UN-wDKBOktUgA" alt="Affiche de l&#39;événement Atelier Arduino" class="w-full h-32 object-cover rounded-md border border-light-outline-variant">
+              </div>
+              <div class="sm:col-span-8 flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Visuel de l&#39;événement</span>
+                <p class="font-body text-body-md text-light-on-surface-variant">Affiché sur la carte catalogue et la fiche étudiante (JPG/PNG, 1200 × 600 px).</p>
+                <div class="pt-gutter-xs">
+                  <label class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-on-surface hover:bg-light-surface-container cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload</span>
+                    <span>Changer l&#39;affiche</span>
+                    <input type="file" accept="image/*" class="sr-only">
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Titre de l&#39;événement</span>
+                <input type="text" required value="Atelier Arduino &amp; IoT" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Format / Catégorie</span>
+                <select class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+                  <option selected>Atelier technique</option>
+                  <option>Conférence</option>
+                  <option>Compétition / Hackathon</option>
+                  <option>Action solidaire</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Description détaillée</span>
+              <textarea rows="3" required class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">Initiation pratique aux microcontrôleurs ESP32, lecture de capteurs IoT et pilotage temps réel. Kits matériels fournis sur place pour tous les participants.</textarea>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface">Prérequis &amp; matériel</span>
+              <input type="text" value="PC portable requis • Kits ESP32 et câbles fournis" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+            </label>
+          </section>
+
+          <!-- Section 2: Date, Lieu & Capacité -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-light-on-surface">Date, lieu &amp; inscriptions</h2>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Date</span>
+                <input type="date" required value="2026-12-10" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Heure de début</span>
+                <input type="time" required value="14:00" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Heure de fin</span>
+                <input type="time" required value="17:30" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Salle / Lieu demandé</span>
+                <input type="text" required value="Salle B12 — ENSAJ" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Capacité (places)</span>
+                <input type="number" required value="90" class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md tabular-nums">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface">Public autorisé</span>
+                <select class="w-full px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+                  <option selected>Tous les étudiants ENSAJ</option>
+                  <option>Membres du club uniquement</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex items-center gap-gutter-sm pt-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="rounded border-light-outline-variant text-light-primary focus:ring-light-primary">
+              <span class="font-body text-body-md text-light-on-surface">Délivrer une attestation de participation aux présents</span>
+            </label>
+          </section>
+
+          <!-- Section 3: Programme horaire -->
+          <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg sm:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-title text-title-lg text-light-on-surface">Programme de la séance</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant">Étapes clés affichées aux étudiants sur la fiche événement.</p>
+              </div>
+              <button type="button" onclick="addStep()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-md text-light-primary hover:bg-light-surface-container-low">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Ajouter une étape</span>
+              </button>
+            </div>
+
+            <div id="steps-list" class="flex flex-col gap-gutter-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                <input type="text" value="14:00" placeholder="Heure" class="sm:col-span-3 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+                <input type="text" value="Accueil &amp; prise en main ESP32" placeholder="Activité" class="sm:col-span-8 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+                <button type="button" onclick="this.closest(&#39;.grid&#39;).remove()" aria-label="Supprimer cette étape" class="sm:col-span-1 inline-flex items-center justify-center p-2 rounded-md text-light-on-surface-variant hover:text-light-error">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                <input type="text" value="14:45" placeholder="Heure" class="sm:col-span-3 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+                <input type="text" value="Câblage capteurs &amp; télémétrie Wi-Fi" placeholder="Activité" class="sm:col-span-8 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+                <button type="button" onclick="this.closest(&#39;.grid&#39;).remove()" aria-label="Supprimer cette étape" class="sm:col-span-1 inline-flex items-center justify-center p-2 rounded-md text-light-on-surface-variant hover:text-light-error">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center">
+                <input type="text" value="16:30" placeholder="Heure" class="sm:col-span-3 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md">
+                <input type="text" value="Mini-challenge IoT &amp; clôture" placeholder="Activité" class="sm:col-span-8 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md">
+                <button type="button" onclick="this.closest(&#39;.grid&#39;).remove()" aria-label="Supprimer cette étape" class="sm:col-span-1 inline-flex items-center justify-center p-2 rounded-md text-light-on-surface-variant hover:text-light-error">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <div id="event-feedback" class="hidden p-gutter-md rounded-lg bg-warning-container text-on-warning-container font-body text-body-md" role="status">
+            Demande d&#39;événement transmise à l&#39;AEI. Statut actuel : En attente de validation.
+          </div>
+
+          <div class="flex flex-wrap items-center justify-end gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-label text-label-lg text-light-on-surface">Enregistrer le brouillon</button>
+            <button type="submit" class="px-gutter-lg py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Soumettre à l&#39;AEI</button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function toggleSidebar(o){document.getElementById('app-sidebar').classList.toggle('-translate-x-full',!o);document.getElementById('sidebar-backdrop').classList.toggle('hidden',!o);}
+    function addStep(){
+      const l=document.getElementById('steps-list'), r=document.createElement('div');
+      r.className='grid grid-cols-1 sm:grid-cols-12 gap-gutter-sm items-center';
+      r.innerHTML='<input type="text" placeholder="Heure" class="sm:col-span-3 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-mono text-mono-md"><input type="text" placeholder="Activité" class="sm:col-span-8 px-gutter-md py-2.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md"><button type="button" onclick="this.closest(\'.grid\').remove()" aria-label="Supprimer cette étape" class="sm:col-span-1 inline-flex items-center justify-center p-2 rounded-md text-light-on-surface-variant hover:text-light-error"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">delete</span></button>';
+      l.appendChild(r);
+    }
+    function submitEvent(e){e.preventDefault();document.getElementById('event-feedback').classList.remove('hidden');}
+  </script>
+
+
+</body></html>

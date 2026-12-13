@@ -1,0 +1,159 @@
+.auth-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+}
+
+.auth-aside {
+  background: linear-gradient(150deg, #211F38, #302D47);
+  color: #fff;
+  padding: 46px clamp(28px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-aside:after {
+  content: '';
+  position: absolute;
+  width: 430px;
+  height: 430px;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 50%;
+  right: -170px;
+  bottom: -150px;
+  box-shadow: 0 0 0 45px rgba(255, 255, 255, .025), 0 0 0 90px rgba(255, 255, 255, .02);
+}
+
+.auth-aside h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -.45px;
+  max-width: 540px;
+  margin: 18px 0;
+}
+
+.auth-aside p {
+  line-height: 1.7;
+  color: #D6D2E8;
+  max-width: 475px;
+}
+
+.auth-aside .eyebrow {
+  color: var(--lime);
+}
+
+.auth-aside .brand {
+  align-self: flex-start;
+}
+
+.auth-aside-bottom {
+  z-index: 1;
+  color: #C7C3E4;
+  font-size: 12px;
+}
+
+.auth-side-logos {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.auth-side-logos img {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  background: #fff;
+  padding: 7px;
+  object-fit: contain;
+}
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+}
+
+.auth-form {
+  width: min(100%, 500px);
+}
+
+.auth-form h2 {
+  font-size: 32px;
+  margin: 0 0 7px;
+}
+
+.auth-form > p {
+  font-size: 13px;
+  color: var(--sub);
+  margin: 0 0 26px;
+}
+
+.auth-form .btn {
+  min-height: 48px;
+}
+
+.auth-topline {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 30px;
+}
+
+.auth-topline a {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.otp-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 23px 0;
+}
+
+.otp-boxes input {
+  width: 52px;
+  height: 60px;
+  text-align: center;
+  font: 23px 'Spline Sans Mono';
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+}
+
+.wait-box {
+  text-align: center;
+  max-width: 490px;
+}
+
+.wait-icon {
+  width: 78px;
+  height: 78px;
+  border-radius: 24px;
+  background: var(--warning-bg);
+  display: grid;
+  place-items: center;
+  font-size: 32px;
+  margin: 0 auto 22px;
+}
+
+.wait-icon .material-symbols-outlined {
+  font-size: 34px;
+  color: #9A6700;
+}
+
+.wait-box h1 {
+  font-size: 33px;
+  margin: 0 0 10px;
+}
+
+.wait-box p {
+  color: var(--sub);
+  line-height: 1.7;
+}

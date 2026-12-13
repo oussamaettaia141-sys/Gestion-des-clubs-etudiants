@@ -1,0 +1,89 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 17px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #38364B;
+}
+
+.field input,
+.field select,
+.field textarea,
+.control {
+  width: 100%;
+  min-height: 44px;
+  background: #FFFFFF;
+  border: 1px solid #DCD9E8;
+  border-radius: 9px;
+  padding: 11px 13px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  transition: .15s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.control:focus {
+  border-color: #4F46E5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, .10);
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #A29FB1;
+}
+
+.field .hint {
+  font-size: 11px;
+  color: var(--sub);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 15px;
+}
+
+.full {
+  grid-column: 1 / -1;
+}
+
+.alert {
+  padding: 12px 14px;
+  border-radius: 12px;
+  margin: 12px 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.alert.success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.alert.warning {
+  background: var(--warning-bg);
+  color: var(--warning);
+}
+
+.alert.error {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.alert.info {
+  background: #EDEBFF;
+  color: #382CB8;
+}

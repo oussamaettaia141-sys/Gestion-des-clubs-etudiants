@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — Plateforme des Clubs ENSAJ</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#211F38',
+        'brand-navy-hover': '#302D47',
+        'on-brand-navy': '#FFFFFF',
+        'on-brand-navy-muted': '#C7C3E4',
+        'brand-lime': '#C5D82D',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'rejected': '#474650',
+        'on-rejected': '#FFFFFF',
+        'rejected-container': '#EAE6F4',
+        'on-rejected-container': '#302F39',
+        'light-primary': '#3525CD',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4F46E5',
+        'light-on-primary-container': '#DAD7FF',
+        'light-secondary': '#5E5B78',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E1DCFE',
+        'light-on-secondary-container': '#625F7C',
+        'light-tertiary': '#454D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5C6600',
+        'light-on-tertiary-container': '#D3E73C',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8F7FC',
+        'light-on-background': '#1B1B24',
+        'light-surface': '#FCF8FF',
+        'light-surface-dim': '#DCD8E5',
+        'light-surface-bright': '#FCF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F2FF',
+        'light-surface-container': '#F0ECF9',
+        'light-surface-container-high': '#EAE6F4',
+        'light-surface-container-highest': '#E4E1EE',
+        'light-on-surface': '#1B1B24',
+        'light-surface-variant': '#E3E0F4',
+        'light-on-surface-variant': '#464555',
+        'light-outline': '#777587',
+        'light-outline-variant': '#C7C4D8',
+        'light-inverse-surface': '#302F39',
+        'light-inverse-on-surface': '#F3EFFC',
+        'light-inverse-primary': '#C3C0FF',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1D00A5',
+        'dark-primary-container': '#4F46E5',
+        'dark-on-primary-container': '#DAD7FF',
+        'dark-secondary': '#C7C3E4',
+        'dark-on-secondary': '#302D47',
+        'dark-secondary-container': '#494661',
+        'dark-on-secondary-container': '#B9B5D5',
+        'dark-tertiary': '#BED125',
+        'dark-on-tertiary': '#2E3400',
+        'dark-tertiary-container': '#5C6600',
+        'dark-on-tertiary-container': '#D3E73C',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#13121B',
+        'dark-on-background': '#E4E1EE',
+        'dark-surface': '#13121B',
+        'dark-surface-dim': '#13121B',
+        'dark-surface-bright': '#393842',
+        'dark-surface-container-lowest': '#0E0D16',
+        'dark-surface-container-low': '#1B1B24',
+        'dark-surface-container': '#1F1F28',
+        'dark-surface-container-high': '#2A2933',
+        'dark-surface-container-highest': '#35343E',
+        'dark-on-surface': '#E4E1EE',
+        'dark-surface-variant': '#464555',
+        'dark-on-surface-variant': '#C7C4D8',
+        'dark-outline': '#918FA1',
+        'dark-outline-variant': '#464555',
+        'dark-inverse-surface': '#E4E1EE',
+        'dark-inverse-on-surface': '#302F39',
+        'dark-inverse-primary': '#4D44E3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+<script bis_use="true" type="text/javascript" charset="utf-8" nonce data-dynamic-id="cf67cfcb-0975-46d4-adc5-610f53fcb30e" src="chrome-extension://eppiocemhmnlbhjplcgkofciiegomcon/executors/200.js"></script></head>
+<body class="bg-light-surface-container-lowest text-light-on-surface font-body antialiased" bis_status="ok" bis_frame_id="35">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Dark Navy Brand Panel (Inspired by reference) -->
+    <section class="relative overflow-hidden bg-brand-navy text-on-brand-navy p-gutter-xl lg:p-section flex flex-col justify-between min-h-[340px] lg:min-h-[1024px]" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <!-- Top Brand Mark -->
+      <div class="relative z-10 flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-md bg-light-primary-container flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[22px] text-light-on-primary" aria-hidden="true">school</span>
+        </div>
+        <span class="font-headline text-title-md text-on-brand-navy" data-design-text-token="title-md">ENSA El Jadida</span>
+      </div>
+
+      <!-- Hero Copy -->
+      <div class="relative z-10 max-w-md flex flex-col gap-gutter-lg my-auto py-gutter-xl">
+        <span class="font-label text-label-sm text-brand-lime uppercase tracking-widest" data-design-text-token="label-sm">Portail Associatif • ENSA El Jadida</span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-brand-navy text-balance" data-design-text-token="display-lg">
+          Accédez à votre espace associatif.
+        </h1>
+        <p class="font-body text-body-lg text-on-brand-navy-muted text-pretty max-w-prose" data-design-text-token="body-lg">
+          Retrouvez la gestion de vos adhésions, vos inscriptions aux événements et le suivi administratif de vos activités sur le campus.
+        </p>
+      </div>
+
+      <!-- Subtle Footer Info -->
+      <div class="relative z-10 flex items-center justify-between gap-gutter-md text-on-brand-navy-muted font-body text-label-md">
+        <span data-design-text-token="label-md">Plateforme officielle AEI • ENSAJ</span>
+        <span class="tabular-nums" data-design-text-token="label-md">24 clubs actifs</span>
+      </div>
+
+      <!-- Subtle Geometric Asterisk Watermark (matching reference) -->
+      <svg class="pointer-events-none absolute -bottom-16 right-8 w-80 h-80 text-on-brand-navy opacity-[0.06]" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+        <rect x="92" y="10" width="16" height="180" rx="4" fill="currentColor"></rect>
+        <rect x="92" y="10" width="16" height="180" rx="4" transform="rotate(45 100 100)" fill="currentColor"></rect>
+        <rect x="92" y="10" width="16" height="180" rx="4" transform="rotate(90 100 100)" fill="currentColor"></rect>
+        <rect x="92" y="10" width="16" height="180" rx="4" transform="rotate(135 100 100)" fill="currentColor"></rect>
+      </svg>
+    </section>
+
+    <!-- Right Clean Light Auth Panel -->
+    <main class="bg-light-surface-container-lowest p-gutter-lg sm:p-gutter-xl lg:p-section flex items-center justify-center">
+      <div class="w-full max-w-md flex flex-col gap-gutter-xl">
+        <header class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-light-primary uppercase tracking-widest" data-design-text-token="label-sm">Espace membre</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Connexion</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Authentifiez-vous avec vos identifiants institutionnels.
+          </p>
+        </header>
+
+        <!-- Role Selector Tabs -->
+
+
+        <form id="login-form" onsubmit="handleLogin(event)" class="flex flex-col gap-gutter-lg">
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Adresse e-mail institutionnelle</span>
+            <input id="login-email" type="email" required placeholder="prenom.nom@ensaj.ucd.ac.ma" inputmode="email" class="w-full px-gutter-md py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-text (password) -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <label for="login-password" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Mot de passe</label>
+              <a href="#" class="font-label text-label-md text-light-primary hover:underline">Mot de passe oublié ?</a>
+            </div>
+            <div class="relative">
+              <input id="login-password" type="password" required autocomplete="current-password" placeholder="••••••••" class="w-full pl-gutter-md pr-11 py-3 rounded-md border border-light-outline-variant bg-light-surface-container-lowest font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-2 focus:ring-light-primary/20 transition-colors duration-state-change">
+              <button type="button" onclick="togglePassword()" aria-label="Afficher le mot de passe" class="absolute right-3 top-1/2 -translate-y-1/2 text-light-outline hover:text-light-on-surface">
+                <span id="pwd-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="login-feedback" class="hidden p-gutter-sm rounded-md bg-success-container text-on-success-container font-body text-body-md" role="status"></div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center gap-gutter-sm w-full px-gutter-lg py-3.5 min-h-[48px] rounded-md bg-light-primary-container text-light-on-primary font-label text-label-lg hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 active:scale-[0.99] transition-colors duration-state-change shadow-md">
+            <span data-design-text-token="label-lg">Se connecter</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+        </form>
+
+        <footer class="text-center pt-gutter-sm">
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+            Vous ne disposez pas encore de compte ?
+            <a href="#" class="font-label text-label-lg text-light-primary hover:underline ml-1">Créer un compte étudiant</a>
+          </p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function selectRole(btn, placeholder) {
+      document.querySelectorAll('.role-tab').forEach(tab => {
+        tab.className = 'role-tab py-2 px-2 rounded-sm text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md transition-colors duration-state-change';
+      });
+      btn.className = 'role-tab py-2 px-2 rounded-sm bg-light-surface-container-lowest text-light-primary font-label text-label-md shadow-sm transition-colors duration-state-change';
+      document.getElementById('login-email').placeholder = placeholder;
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('login-password');
+      const icon = document.getElementById('pwd-icon');
+      const isHidden = input.type === 'password';
+      input.type = isHidden ? 'text' : 'password';
+      icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const box = document.getElementById('login-feedback');
+      box.textContent = 'Authentification réussie. Redirection vers votre espace ENSAJ...';
+      box.classList.remove('hidden');
+    }
+  </script>
+
+
+</body></html>
